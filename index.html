@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Blaulichtstadt</title>
+<meta name="claude:search" content="Browser-Aufbauspiel um eine Rettungswache: Notrufe annehmen, Feuerwehr, Rettungsdienst und Polizei alarmieren, Personal führen, Außenwachen eröffnen und Großlagen wie Sturm, Hochwasser und Stromausfall bestehen. 3D-Stadt im Low-Poly-Stil mit Tag, Nacht und Regen. Leitstellen-Simulation, ähnlich wie Global Rescue oder ein Leitstellenspiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="gl" aria-label="Karte der Stadt"></canvas>
+<div id="pins"></div>
+
+<header id="top">
+  <div class="who"><b id="tCity"></b><span id="tClock"></span></div>
+  <div class="speed" id="speed" role="group" aria-label="Spieltempo"></div>
+  <dl id="vals"></dl>
+  <button id="bMenu" class="ic" aria-label="Menü"></button>
+</header>
+
+<aside id="panel"><div id="body"></div><div id="foot"></div></aside>
+<nav id="tabs"></nav>
+<div id="place" hidden></div>
+<div id="radio" aria-live="polite"></div>
+<div id="card" hidden></div>
+
+<main id="start">
+  <div class="tape"></div>
+  <h1>Blaulichtstadt</h1>
+  <p>Nimm Notrufe an, schick Feuerwehr, Rettungsdienst und Polizei los und bau deine Wache aus.</p>
+  <div id="resume" hidden></div>
+  <form id="fNew">
+    <label for="iCity">Name deiner Stadt</label>
+    <div class="row"><input id="iCity" maxlength="24" autocomplete="off" value="Lauterberg"><button type="button" id="bDice" class="sec">Anderer Name</button></div>
+    <small>Jeder Name ergibt einen eigenen Stadtplan. Alle Städte sind erfunden.</small>
+    <button id="bNew" class="cta">Schicht beginnen</button>
+  </form>
+</main>
+
+<script>
+// Fehler sichtbar machen statt schwarzer Seite
+addEventListener('error',e=>{if(!window.V||!V.ready){const s=document.querySelector('#start p');if(s)s.textContent='Das Spiel konnte nicht starten. Es braucht einen Browser mit WebGL.'}});
+</script>
+<script src="three.min.js"></script>
+<script src="data.js"></script>
+<script src="city.js"></script>
+<script src="sim.js"></script>
+<script src="view.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
